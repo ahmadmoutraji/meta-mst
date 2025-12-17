@@ -69,6 +69,17 @@ case "$MACHINE" in
         ;;
 esac
 
+# --- Case statement for config_file related to Distro -------------------------------------
+case "$DISTRO" in
+    b2qt)
+        add_config_file="$CONFIG_PATH/bblayers.conf.boot2qt"
+        ;;
+    *)
+        echo "Default Distro is poky"
+        
+        ;;
+esac
+
 # --- Create conf directory inside build_dir ----------------------------------
 mkdir -p "$build_dir/conf"
 
@@ -82,6 +93,17 @@ cp "$config_file" "$build_dir/conf/bblayers.conf" || {
     echo "Failed to copy bblayer file."
     return 1
 }
+
+# --- Check if ditro is selected---------------------------------------------------------
+if [ -v add_config_file ]; then
+    echo "Selected Distro: $DISTRO"
+    
+    cat $add_config_file >> "$build_dir/conf/bblayers.conf" || {
+    echo "Failed to add bblayer extensions."
+    return 1
+    }
+
+fi
 
 cp "$CONFIG_PATH/local.conf.sample" "$build_dir/conf/local.conf" || {
     echo "Failed to copy local config file."

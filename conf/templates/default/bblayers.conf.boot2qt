@@ -1,0 +1,10 @@
+# Boot2qt
+BBLAYERS += "${BSPDIR}/sources/meta-boot2qt/meta-boot2qt"
+BBLAYERS += "${BSPDIR}/sources/meta-boot2qt/meta-boot2qt-distro"
+BBLAYERS += "${BSPDIR}/sources/meta-mingw"
+BBLAYERS += "${BSPDIR}/sources/meta-qt6"
+BBLAYERS += "${BSPDIR}/sources/meta-virtualization"
+BBLAYERS += "${BSPDIR}/sources/meta-openembedded/meta-networking"
+BBLAYERS += "${BSPDIR}/sources/meta-openembedded/meta-initramfs"
+BBLAYERS += "${BSPDIR}/sources/meta-openembedded/meta-filesystems"
+BBLAYERS += "${BSPDIR}/sources/meta-clang"
