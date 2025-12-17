@@ -1,0 +1,16 @@
+
+DISTRO = "b2qt"
+
+LICENSE_FLAGS_ACCEPTED = "\
+    commercial_gstreamer1.0-libav \
+    commercial_gstreamer1.0-plugins-ugly \
+    commercial_mpeg2dec \
+    commercial_ffmpeg \
+    commercial_x264 \
+    commercial_faad2 \
+"
+
+LICENSE_FLAGS_ACCEPTED:append:rpi = "\
+    synaptics-killswitch \
+    commercial_gstreamer1.0-omx \
+"

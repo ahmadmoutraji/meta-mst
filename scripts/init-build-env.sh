@@ -112,11 +112,24 @@ cp "$CONFIG_PATH/local.conf.sample" "$build_dir/conf/local.conf" || {
 
 cat <<EOF >> $build_dir/conf/local.conf
 MACHINE = "$MACHINE"
-DL_DIR ="\${TOPDIR}/../../downloads"
-SSTATE_DIR = "\${TOPDIR}/../../sstate-cache"
-LICENSE_FLAGS_ACCEPTED:append:rpi = "\
-    synaptics-killswitch"
+DL_DIR ="\${BSPDIR}/../downloads"
+SSTATE_DIR = "\${BSPDIR}/../sstate-cache"
 EOF
+
+if [ "$MACHINE" = "raspberrypi4" ] && [ "$DISTRO" = "b2qt" ]; then
+    cat $CONFIG_PATH/local.conf.rpi.boot2qt >> "$build_dir/conf/local.conf" || {
+    echo "Failed to add local.conf extensions."
+    return 1
+    }
+
+elif [ "$MACHINE" = "raspberrypi4" ]; then
+    cat <<EOF >> $build_dir/conf/local.conf
+LICENSE_FLAGS_ACCEPTED:append:rpi = "\
+    synaptics-killswitch \
+    commercial_gstreamer1.0-omx \
+"
+EOF
+fi
 
 
 cp "$MST_META_SCRIPTS/build.sh" "$build_dir/" || {
