@@ -71,7 +71,7 @@ esac
 
 # --- Case statement for config_file related to Distro -------------------------------------
 case "$DISTRO" in
-    b2qt)
+    mst-b2qt)
         add_config_file="$CONFIG_PATH/bblayers.conf.boot2qt"
         ;;
     *)
@@ -116,7 +116,7 @@ DL_DIR ="\${BSPDIR}/../downloads"
 SSTATE_DIR = "\${BSPDIR}/../sstate-cache"
 EOF
 
-if [ "$MACHINE" = "raspberrypi4" ] && [ "$DISTRO" = "b2qt" ]; then
+if [ "$MACHINE" = "raspberrypi4" ] && [ "$DISTRO" = "mst-b2qt" ]; then
     cat $CONFIG_PATH/local.conf.rpi.boot2qt >> "$build_dir/conf/local.conf" || {
     echo "Failed to add local.conf extensions."
     return 1

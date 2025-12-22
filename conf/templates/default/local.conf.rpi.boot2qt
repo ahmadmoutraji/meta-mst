@@ -1,5 +1,5 @@
 
-DISTRO = "b2qt"
+DISTRO = "mst-b2qt"
 
 LICENSE_FLAGS_ACCEPTED = "\
     commercial_gstreamer1.0-libav \
