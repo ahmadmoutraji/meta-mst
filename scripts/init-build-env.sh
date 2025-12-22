@@ -60,7 +60,7 @@ fi
 
 # --- Case statement for config_file -------------------------------------
 case "$MACHINE" in
-    raspberrypi4)
+    raspberrypi4-64)
         config_file="$CONFIG_PATH/bblayers.conf.raspberrypi"
         ;;
     *)
@@ -116,13 +116,13 @@ DL_DIR ="\${BSPDIR}/../downloads"
 SSTATE_DIR = "\${BSPDIR}/../sstate-cache"
 EOF
 
-if [ "$MACHINE" = "raspberrypi4" ] && [ "$DISTRO" = "mst-b2qt" ]; then
+if [ "$MACHINE" = "raspberrypi4-64" ] && [ "$DISTRO" = "mst-b2qt" ]; then
     cat $CONFIG_PATH/local.conf.rpi.boot2qt >> "$build_dir/conf/local.conf" || {
     echo "Failed to add local.conf extensions."
     return 1
     }
 
-elif [ "$MACHINE" = "raspberrypi4" ]; then
+elif [ "$MACHINE" = "raspberrypi4-64" ]; then
     cat <<EOF >> $build_dir/conf/local.conf
 LICENSE_FLAGS_ACCEPTED:append:rpi = "\
     synaptics-killswitch \
